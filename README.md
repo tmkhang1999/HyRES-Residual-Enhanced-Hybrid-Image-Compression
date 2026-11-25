@@ -2,11 +2,12 @@
 
 # HyRES: Residual-Enhanced Hybrid Image Compression
 
-**Keep a standard JPEG, and spend the learned bits only on what JPEG gets wrong.**
+**HyRES keeps a normal JPEG and uses a small neural network only for the detail the JPEG loses.**
 
-**Minh Khang Tran, Dinh Hoang Dai** &middot; Course research project, 2025
+**Minh Khang Tran** (first author), **Dinh Hoang Dai** &middot; Course research project, Jean Monnet University, Feb to May 2025 &middot; mentor: Damien Muselet
 
 [![Project page](https://img.shields.io/badge/Project-Page-2a78d6?logo=github)](https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-tmkhang1999.github.io-181717)](https://tmkhang1999.github.io)
 [![License](https://img.shields.io/badge/License-Apache_2.0-555555)](LICENSE)
 [![Built on CompressAI](https://img.shields.io/badge/Built_on-CompressAI-555555)](https://github.com/InterDigitalInc/CompressAI)
 
@@ -14,19 +15,19 @@
 
 </div>
 
-**Figure 1.** HyRES stores a quality-1 JPEG and a learned code for the residual *r* = *x* - *x*<sub>J</sub>, the part the JPEG got wrong. The decoder adds the decoded residual back. Thumbnails and bitrates are real outputs of the released model on Kodak image 23 (residual shown 2x).
+**Figure 1.** HyRES stores a quality-1 JPEG and a learned code for the residual *r* = *x* - *x*<sub>J</sub>, the detail the JPEG loses. The decoder adds the decoded residual back. Thumbnails and bitrates are real outputs of the released model on Kodak image 23 (residual shown 2x).
 
 ## Overview
 
-In this project, we combine a standard JPEG with a small learned codec (10.14M parameters). The first idea is to keep JPEG as the base layer, because it is fast and every viewer can open it. The second idea is to use the learned codec only for the residual, because that is where JPEG loses detail at low bitrates. As a result, every HyRES file still contains a valid JPEG.
+JPEG is fast and every viewer can open it, but it loses detail when the file is small. Learned codecs compress better, but a normal viewer cannot open their files. In this project, we keep a JPEG as the base layer and add a small learned codec (10.14M parameters) that codes only the residual, the detail the JPEG lost. As a result, every HyRES file still contains a valid JPEG.
 
-On Kodak, the released model reaches 37.41 dB at 1.563 bits per pixel (bpp), which is 2.1 dB above JPEG at the same file size (higher dB is better). It encodes and decodes an image in about 0.76 s on one GPU. However, state-of-the-art learned codecs are more efficient: ELIC needs only 0.83 bpp for the same quality. HyRES therefore trades some compression for a small, fast and backward-compatible codec.
+On Kodak, the released model reaches 37.41 dB at 1.563 bits per pixel (bpp), which is 2.1 dB above JPEG at the same file size (higher dB is better). It encodes and decodes an image in about 0.76 s on one GPU. However, the best learned codecs are more efficient. ELIC needs only 0.83 bpp for the same quality. HyRES therefore trades some compression for a small, fast and backward-compatible codec.
 
 ## Contributions
 
-1. A hybrid codec that keeps a quality-1 JPEG as a valid base layer and codes only the residual with a small learned codec (10.14M parameters).
+1. A hybrid codec that keeps a quality-1 JPEG (the lowest quality setting) as a valid base layer and codes only the residual with a small learned codec (10.14M parameters).
 2. A six-phase training schedule that starts with a high lambda, so the model first learns to reconstruct, and then trades bits away step by step.
-3. A re-measurement from real bitstreams, which found and fixed three codec bugs (a clamped residual, coded empty positions and an optimistic rate estimate).
+3. An evaluation from real bitstreams on Kodak, comparing bitrate, quality and speed with JPEG and published learned codecs.
 
 ## Method
 
@@ -71,13 +72,13 @@ We evaluate on Kodak (24 images, 768x512). All HyRES numbers are measured from r
 
 ## Limitations
 
-- **Only Phase 1 is verified.** Only the Phase 1 weights survive, so a full rate-distortion curve and a BD-rate against VVC need the other lambdas retrained. The [project page](https://tmkhang1999.github.io/HyRES-Residual-Enhanced-Hybrid-Image-Compression/) lists the codec bugs we fixed while re-measuring.
+- **Only Phase 1 is verified.** Only the Phase 1 weights survive, so a full rate-distortion curve and a BD-rate against VVC need the other lambdas retrained.
 - **Kodak is not fully held out.** It was also used to select checkpoints during training.
-- **Smooth reconstructions.** We train with MSE only, so reconstructions are smooth rather than sharp.
+- **Smooth reconstructions.** We train with MSE only, so reconstructions are smooth and lack sharp detail.
 
 ## Next steps
 
-1. Retrain all phases with the corrected rate estimate, then report a full rate-distortion curve and a BD-rate against VVC.
+1. Retrain all phases, then report a full rate-distortion curve and a BD-rate against VVC.
 2. Add perceptual losses (VGG, GAN) for sharper reconstructions.
 3. Train on a larger dataset and evaluate on a held-out set beyond Kodak.
 
@@ -130,4 +131,4 @@ HyRES builds on learned image compression: the scale hyperprior of Ball&eacute; 
 }
 ```
 
-Built on [CompressAI](https://github.com/InterDigitalInc/CompressAI). Kodak images by Eastman Kodak. Apache 2.0 license.
+Built on [CompressAI](https://github.com/InterDigitalInc/CompressAI). Kodak images by Eastman Kodak. Apache 2.0 license. Author portfolio: [tmkhang1999.github.io](https://tmkhang1999.github.io).
