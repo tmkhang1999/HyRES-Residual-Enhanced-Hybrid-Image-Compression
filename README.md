@@ -19,9 +19,9 @@
 
 ## Overview
 
-JPEG is fast and every viewer can open it, but it loses detail when the file is small. Learned codecs compress better, but a normal viewer cannot open their files. In this project, we keep a JPEG as the base layer and add a small learned codec (10.14M parameters) that codes only the residual, the detail the JPEG lost. As a result, every HyRES file still contains a valid JPEG.
+JPEG is fast and every viewer can open it, but it loses detail when the file is small. Learned codecs compress better, but a normal viewer cannot open their files. In this project, we keep a JPEG as the base layer. A small learned codec (10.14M parameters) then codes only the residual, the detail the JPEG lost. As a result, every HyRES file contains a valid JPEG.
 
-On Kodak, the Phase 1 model reaches 37.41 dB at 1.563 bits per pixel (bpp), which is 2.1 dB above JPEG at the same file size (higher dB is better). It encodes and decodes an image in about 0.76 s on one GPU. HyRES trades some compression for a small, fast codec whose files still contain a JPEG.
+On Kodak, the Phase 1 model reaches 37.41 dB at 1.563 bits per pixel (bpp), which is 2.1 dB above JPEG at the same file size (higher dB is better). It encodes and decodes an image in about 0.76 s on one GPU. HyRES is a small, fast codec whose files contain a JPEG.
 
 ## Contributions
 
@@ -37,7 +37,7 @@ On Kodak, the Phase 1 model reaches 37.41 dB at 1.563 bits per pixel (bpp), whic
 
 **Figure 2.** The residual codec. (a) The analysis transform *g*<sub>a</sub> maps the residual to a latent *y* at 1/8 resolution, which is quantized and arithmetic-coded (AE encodes, AD decodes); the synthesis transform *g*<sub>s</sub> maps it back. (b) The entropy model predicts a mean and scale for every latent from a hyperprior ([Balle et al., 2018](https://arxiv.org/abs/1802.01436)) and a checkerboard context model that decodes in two parallel passes ([He et al., 2021](https://arxiv.org/abs/2103.15306)). Attention and residual bottleneck blocks follow [Cheng et al., 2020](https://arxiv.org/abs/2001.01568).
 
-We train with the loss `bpp + lambda * MSE`, where lambda sets the trade-off between file size and error, on Mini-ImageNet (60k images) with one NVIDIA A40. Training has six phases, one per lambda. Phase 1 uses a high lambda (0.045), so the model first learns to reconstruct; lambda then drops to 0.002 in Phase 6, and each phase starts from the previous best checkpoint. The model reported here is Phase 1.
+We train with the loss `bpp + lambda * MSE`, where lambda sets the trade-off between file size and distortion. Training uses Mini-ImageNet (60k images) on one NVIDIA A40. Training has six phases, one per lambda. Phase 1 uses a high lambda (0.045), so the model first learns to reconstruct. Lambda then drops to 0.002 in Phase 6, and each phase starts from the previous best checkpoint. The model reported here is Phase 1.
 
 ## Results
 
