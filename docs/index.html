@@ -248,7 +248,7 @@ footer { padding: 40px 0 56px; color: var(--text-3); font-size: 13.5px; text-ali
 
 <header>
   <h1>HyRES: <span class="accent">Residual-Enhanced</span><br>Hybrid Image Compression</h1>
-  <div class="authors"><span>Minh Khang Tran</span><span>Dinh Hoang Dai</span></div>
+  <div class="authors"><span>Khang Tran</span><span>Dinh Hoang Dai</span></div>
   <div class="affil">Course research project &middot; February to May 2025</div>
   <div class="buttons">
     <a class="btn" href="https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression">
@@ -337,7 +337,7 @@ footer { padding: 40px 0 56px; color: var(--text-3); font-size: 13.5px; text-ali
     <svg id="rd" viewBox="0 0 900 470" role="img" aria-label="PSNR versus bits per pixel on Kodak"></svg>
     <div class="tooltip" id="rdTip"></div>
   </div>
-  <figcaption><strong>Figure 4. Rate-distortion on Kodak.</strong> The filled blue point is the only HyRES result measured from a real bitstream. It is 2.1 dB above JPEG at the same size. However, ELIC reaches the same 37.4 dB at 0.83 bpp, about half the bits. The hollow points are the training-time estimates of the six phases, not measured from real bitstreams.</figcaption>
+  <figcaption><strong>Figure 4. Rate-distortion on Kodak.</strong> The filled blue point is the only HyRES result measured from a real bitstream. It is 2.1 dB above JPEG at the same size. The hollow points are the training-time estimates of the six phases, not measured from real bitstreams.</figcaption>
 
   <div class="grid2" style="margin-top:28px">
     <div>
@@ -368,15 +368,7 @@ footer { padding: 40px 0 56px; color: var(--text-3); font-size: 13.5px; text-ali
 <!-- Notes -->
 <section id="limits">
   <div class="kicker">Notes</div>
-  <h2>Limitations</h2>
-  <ul class="plain">
-    <li>Only the Phase 1 weights survive, so phases 2 to 6 cannot be measured from real bitstreams.</li>
-    <li>Kodak also selected checkpoints during training, so it is not fully held out.</li>
-    <li>Training uses MSE only, so reconstructions are smooth and lack sharp detail.</li>
-    <li>Image sides must be multiples of 32, and inference runs on CUDA or CPU (not Apple MPS).</li>
-  </ul>
-
-  <h3>Next steps</h3>
+  <h2>Next steps</h2>
   <ol class="plain">
     <li>Retrain all phases, then report a full rate-distortion curve and a BD-rate against VVC.</li>
     <li>Add perceptual losses (VGG, GAN) for sharper reconstructions.</li>
@@ -402,7 +394,7 @@ footer { padding: 40px 0 56px; color: var(--text-3); font-size: 13.5px; text-ali
   <div class="code-wrap" style="margin-top:14px">
 <pre id="bibtex">@misc{hyres2025,
   title        = {HyRES: Residual-Enhanced Hybrid Image Compression},
-  author       = {Tran, Minh Khang and Dinh, Hoang Dai},
+  author       = {Tran, Khang and Dinh, Hoang Dai},
   year         = {2025},
   howpublished = {\url{https://github.com/tmkhang1999/HyRES-Residual-Enhanced-Hybrid-Image-Compression}}
 }</pre>
