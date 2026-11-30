@@ -280,7 +280,7 @@ footer { padding: 40px 0 56px; color: var(--text-3); font-size: 13.5px; text-ali
       </div>
     </div>
   </div>
-  <figcaption>Drag the slider. The left side is the quality-1 JPEG that HyRES starts from, JPEG at equal file size, or the original. The right side is HyRES, decoded from a real bitstream. The q1 view shows what the residual adds, but it uses far fewer bits (see the labels), so the equal-size view is the fair comparison with plain JPEG; there the differences are subtle, so look at edges and fine texture.</figcaption>
+  <figcaption>Drag the slider. The left side is the quality-1 JPEG that HyRES starts from, JPEG at equal file size, or the original. The right side is HyRES, decoded from a real bitstream. The q1 view shows what the residual adds, but it uses far fewer bits (see the labels). The equal-size view is the fair comparison with plain JPEG. There the differences are subtle, so look at edges and fine texture.</figcaption>
 </section>
 
 <section>
@@ -319,12 +319,12 @@ footer { padding: 40px 0 56px; color: var(--text-3); font-size: 13.5px; text-ali
   </figure>
 
   <h3>Training: start sharp, then trade bits away</h3>
-  <p>We train with the rate-distortion loss <span class="op">bpp + &lambda;&middot;MSE</span>, where &lambda; sets the trade-off between file size and error. Early runs at three &lambda; values confirmed that a higher &lambda; gives more bits and lower error. As a result, we split training into six phases: Phase 1 uses a high &lambda; so the model first learns to reconstruct, then &lambda; is lowered step by step, and each phase starts from the previous best checkpoint. We used Mini-ImageNet (60k images) on a single A40.</p>
+  <p>We train with the rate-distortion loss <span class="op">bpp + &lambda;&middot;MSE</span>, where &lambda; sets the trade-off between file size and distortion. Early runs at three &lambda; values confirmed that a higher &lambda; gives more bits and lower distortion. As a result, we split training into six phases. Phase 1 uses a high &lambda; so the model first learns to reconstruct. Then &lambda; is lowered step by step, and each phase starts from the previous best checkpoint. We used Mini-ImageNet (60k images) on a single A40.</p>
   <div class="card" style="padding:16px 18px">
     <div class="seg" id="phaseTabs" role="group" aria-label="Choose image for the phase strip" style="margin-bottom:14px;flex-wrap:wrap"></div>
     <div class="strip" id="strip"></div>
   </div>
-  <figcaption><strong>Figure 3. One crop, six operating points.</strong> The crop (160&times;160) is placed where JPEG's error is largest. The PSNR under each crop is for the whole image. A lower &lambda; means fewer bits, and fine texture is the first thing to go.</figcaption>
+  <figcaption><strong>Figure 3. One crop, six operating points.</strong> The crop (160&times;160) is placed where JPEG differs most from the original. The PSNR under each crop is for the whole image. A lower &lambda; means fewer bits, and fine texture is the first thing to go.</figcaption>
 </section>
 
 <!-- Results -->
