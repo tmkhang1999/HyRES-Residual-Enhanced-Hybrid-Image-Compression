@@ -11,7 +11,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-555555)](LICENSE)
 [![Built on CompressAI](https://img.shields.io/badge/Built_on-CompressAI-555555)](https://github.com/InterDigitalInc/CompressAI)
 
-<img src="docs/static/fig/hyres_pipeline.svg" alt="HyRES pipeline: a quality-1 JPEG plus an entropy-coded residual" width="900">
+<img src="docs/static/fig/readme/hyres-pipeline-anim.svg" alt="Animated HyRES pipeline: the input goes to a quality-1 JPEG codec and, minus the decoded JPEG, to the learned residual codec; the decoded JPEG and the decoded residual are added to give the output" width="900">
 
 </div>
 
@@ -32,7 +32,7 @@ On Kodak, the Phase 1 model reaches 37.41 dB at 1.563 bits per pixel (bpp), whic
 ## Method
 
 <p align="center">
-  <img src="docs/static/fig/hyres_codec.svg" alt="Residual codec: analysis and synthesis transforms, quantization and arithmetic coding, and the entropy model" width="900">
+  <img src="docs/static/fig/readme/hyres-codec-dark.svg" alt="Residual codec: analysis and synthesis transforms, quantization and arithmetic coding, and the entropy model" width="900">
 </p>
 
 **Figure 2.** The residual codec. (a) The analysis transform *g*<sub>a</sub> maps the residual to a latent *y* at 1/8 resolution, which is quantized and arithmetic-coded (AE encodes, AD decodes); the synthesis transform *g*<sub>s</sub> maps it back. (b) The entropy model predicts a mean and scale for every latent from a hyperprior ([Balle et al., 2018](https://arxiv.org/abs/1802.01436)) and a checkerboard context model that decodes in two parallel passes ([He et al., 2021](https://arxiv.org/abs/2103.15306)). Attention and residual bottleneck blocks follow [Cheng et al., 2020](https://arxiv.org/abs/2001.01568).
@@ -102,7 +102,7 @@ for lmbda in 0.032 0.016 0.008 0.004 0.002; do   # each phase starts from the pr
 done
 ```
 
-Every script prints its options when run without arguments. An optional post-filter (`scripts/train_refine.sh`) can be trained on the final phase, but the Phase 1 model does not use it. The scripts in `tools/figures/` rebuild every figure.
+Every script prints its options when run without arguments. An optional post-filter (`scripts/train_refine.sh`) can be trained on the final phase, but the Phase 1 model does not use it. The scripts in `tools/figures/` rebuild every figure, and `make_readme_figs.py` there makes the dark, animated versions in this README.
 
 ## Related work
 
